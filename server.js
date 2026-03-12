@@ -19,7 +19,7 @@ servidor.get('/filmes', async () => {
 servidor.post('/filmes', async (request, reply) => {
     const body = request.body;
 
-    if (!body || !body.titulo || !body.genero || !body.ano_lancamento ||  !body.diretor) {
+    if (!body || !body.titulo || !body.genero || !body.ano_lancamento || !body.diretor) {
         return reply.status(400).send({ message: 'Título, gênero, ano de lançamento e diretor são obrigatórios' });
     }
 
@@ -38,20 +38,20 @@ servidor.put('/filmes/:id', async (request, reply) => {
     const body = request.body
     const id = request.params.id
 
-    if (!body || !body.nome || !body.senha) {
-        return reply.status(400).send({ message: 'Nome e senha são obrigatórios' });
+    if (!body || !body.titulo || !body.genero || !body.ano_lancamento || !body.diretor) {
+        return reply.status(400).send({ message: 'Título, gênero, ano de lançamento e diretor são obrigatórios' });
     } else if (!id) {
-        return reply.status(400).send({ message: 'id é obrigatório' })
+        return reply.status(400).send({ message: 'Id é obrigatório' })
     }
 
-    const usuario = await sql.query('select * from usuario where id = $1', [id])
-     if(usuario.rows.length === 0){
-        return reply.status(400).send({ message: 'Usuario não existe' })
-     }
-    
-    const resultado = await sql.query('UPDATE usuario SET nome = $1, senha = $2 WHERE id = $3', [body.nome, body.senha, id])
+    const usuario = await sql.query('select * from filmes where id = $1', [id])
+    if (usuario.rows.length === 0) {
+        return reply.status(400).send({ message: 'Filme não existe' })
+    }
 
-    reply.status(201).send({ message: "usuario atualizado" })
+    const resultado = await sql.query('UPDATE filmes SET titulo = $1, genero = $2, ano_lancamento = $3, diretor = $4 WHERE id = $5', [body.titulo, body.genero, body.ano_lancamento, body.diretor, id])
+
+    reply.status(201).send({ message: "Filme atualizado" })
 
 })
 
@@ -59,14 +59,13 @@ servidor.delete('/filmes/:id', async (request, reply) => {
     const id = request.params.id
 
     if (!id) {
-        return reply.status(400).send({ message: 'ID é obrigatório para deletar o usuário' });
+        return reply.status(400).send({ message: "id obrigatório" })
     }
 
-    const resultado = await sql.query('DELETE FROM usuario WHERE id = $1', [id])
+    const resultado = await sql.query('DELETE FROM filmes WHERE id = $1', [id])
     console.log(resultado);
 
-
-    reply.status(200).send({ message: 'usuario deletado' })
+    reply.status(200).send({ message: 'Filme deletado' })
 })
 
 servidor.listen({

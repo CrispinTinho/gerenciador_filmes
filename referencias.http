@@ -13,10 +13,10 @@ POST http://localhost:3000/filmes
 Content-Type: application/json
 
 {
-    "titulo": "titaniqui",
-    "genero": "filme",
-    "ano_lancamento": "6767",
-    "diretor": "n sei"
+    "titulo": "Círculo de Fogo ( Top 1 melhor filme 'pra mim')",
+    "genero": "Ação/Ficção científica",
+    "ano_lancamento": "2013",
+    "diretor": "jean-jacques"
     
 }
 
@@ -24,16 +24,18 @@ Content-Type: application/json
 
 
 
-PUT http://localhost:3000/filmes/
+PUT http://localhost:3000/filmes/1
 Content-Type: application/json
 
 {
-    "titulo": "gairo",
-    "senha": "1234"
+    "titulo": "Círculo de Fogo - A Revolta ",
+    "genero": "Ação/Ficção científica",
+    "ano_lancamento": "2018",
+    "diretor": "Steven S. Deknight"
 }
 
 
 ###
 
 
-DELETE  http://localhost:3000/filmes/
+DELETE  http://localhost:3000/filmes/1
